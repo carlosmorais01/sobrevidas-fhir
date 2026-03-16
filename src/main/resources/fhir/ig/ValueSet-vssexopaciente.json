@@ -1,0 +1,51 @@
+{
+  "resourceType" : "ValueSet",
+  "id" : "vssexopaciente",
+  "text" : {
+    "status" : "extensions",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet vssexopaciente</b></p><a name=\"vssexopaciente\"> </a><a name=\"hcvssexopaciente\"> </a><a name=\"vssexopaciente-pt-BR\"> </a><ul><li>Include these codes as defined in <a href=\"http://hl7.org/fhir/R4/codesystem-administrative-gender.html\"><code>http://hl7.org/fhir/administrative-gender</code></a><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr><tr><td><a href=\"http://hl7.org/fhir/R4/codesystem-administrative-gender.html#administrative-gender-male\">male</a></td><td>Masculino</td><td>Male.</td></tr><tr><td><a href=\"http://hl7.org/fhir/R4/codesystem-administrative-gender.html#administrative-gender-female\">female</a></td><td>Feminino</td><td>Female.</td></tr><tr><td><a href=\"http://hl7.org/fhir/R4/codesystem-administrative-gender.html#administrative-gender-other\">other</a></td><td>Outro</td><td>Other.</td></tr></table></li></ul></div>"
+  },
+  "url" : "https://fhir.fabrica.inf.ufg.br/ig/ValueSet/vssexopaciente",
+  "version" : "0.1.0",
+  "name" : "VSSexoPaciente",
+  "title" : "Sexo Administrativo (pt-BR)",
+  "status" : "active",
+  "experimental" : false,
+  "date" : "2025-06-03T13:31:36+00:00",
+  "publisher" : "Sobrevidas",
+  "contact" : [{
+    "name" : "Sobrevidas",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "http://200.137.215.76:3000/"
+    },
+    {
+      "system" : "email",
+      "value" : "leandropedrosa@discente.ufg.br"
+    }]
+  }],
+  "description" : "Conjunto de valores do CodeSystem administrative-gender com display traduzido para o português brasileiro.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "BR"
+    }]
+  }],
+  "compose" : {
+    "include" : [{
+      "system" : "http://hl7.org/fhir/administrative-gender",
+      "concept" : [{
+        "code" : "male",
+        "display" : "Masculino"
+      },
+      {
+        "code" : "female",
+        "display" : "Feminino"
+      },
+      {
+        "code" : "other",
+        "display" : "Outro"
+      }]
+    }]
+  }
+}
