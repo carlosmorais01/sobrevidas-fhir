@@ -1,5 +1,5 @@
 services:
-  sobrevidas-postgres:
+  postgres:
     image: postgres:15.5-alpine3.19
     container_name: sobrevidas-db
     environment:
@@ -14,8 +14,36 @@ services:
       timeout: 5s
       start_period: 5s
       retries: 5
+    networks:
+      - sobrevidas-fhir
     volumes:
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
       - hapi-fhir-postgres:/var/lib/postgresql/data
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.6
+    container_name: sobrevidas-keycloak
+    command: start-dev
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:${DATABASE_PORT}/keycloak
+      KC_DB_USERNAME: ${DATABASE_USERNAME}
+      KC_DB_PASSWORD: ${DATABASE_PASSWORD}
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN_USER}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASS}
+      KC_HOSTNAME_STRICT: false
+      KC_HTTP_ENABLED: true
+    ports:
+      - "8180:8080"
+    depends_on:
+      - postgres
+    networks:
+      - sobrevidas-fhir
+
+networks:
+  sobrevidas-fhir:
+    name: hapi
+    driver: bridge
 
 volumes:
   hapi-fhir-postgres:
